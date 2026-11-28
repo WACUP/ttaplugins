@@ -263,12 +263,8 @@ int isourfile(const wchar_t *filename)
 
 static int StorePlaybackThread(HANDLE thread, LPVOID parameter)
 {
-	if (parameter != nullptr)
-	{
-		decoder_handle = thread;
-		return 1;
-	}
-	return 0;
+	decoder_handle = thread;
+	return 1;
 }
 
 #ifndef _WIN64
@@ -602,8 +598,7 @@ extern "C"
 	// The window you return will recieve WM_COMMAND, IDOK/IDCANCEL messages when the user clicks OK or Cancel.
 	// when the user edits a field which is duplicated in another pane, do a SendMessage(GetParent(hwnd),WM_USER,(WPARAM)L"fieldname",(LPARAM)L"newvalue");
 	// this will be broadcast to all panes (including yours) as a WM_USER.
-	extern "C" __declspec(dllexport) HWND winampAddUnifiedFileInfoPane(int n, const wchar_t * filename,
-																	   HWND parent, wchar_t *name, size_t namelen)
+	extern "C" __declspec(dllexport) HWND winampAddUnifiedFileInfoPane(const int n, const wchar_t *filename, HWND parent, wchar_t *name, const size_t namelen)
 	{
 		/*if (n == 0)
 		{
